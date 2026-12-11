@@ -1,0 +1,23 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs and temporary audit/test files
+*.log
+_audit*
+_qa*
+
+# Local dependencies
+node_modules/
+
+# Temporary image candidates (kept locally, not committed)
+images/_candidates/
+
+# Environment secrets
+.env
+.env.*

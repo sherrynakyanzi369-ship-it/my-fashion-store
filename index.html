@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Fashion Store - a modern boutique for womens and mens clothing, shoes, bags and accessories. Shop timeless pieces with free delivery over $75.">
+  <title>My Fashion Store | Modern Fashion Boutique</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Playfair Display for headings, Jost for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- defer: download the script in the background and run it after the HTML is parsed -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Skip link: keyboard users can jump straight to the main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="My Fashion Store home">
+        My <span>Fashion</span> Store
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" class="is-active">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-button" id="cart-open"
+                aria-label="Open shopping bag (0 items)" aria-controls="cart-drawer" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+            <path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/>
+            <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>
+          </svg>
+          <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+        </button>
+
+        <!-- Mobile menu button: hidden on desktop with CSS -->
+        <button type="button" class="nav-button" id="nav-toggle"
+                aria-label="Toggle navigation menu" aria-controls="main-nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">New season &middot; 2026</p>
+          <h1 id="hero-title">Style that feels <em>like you.</em></h1>
+          <p class="lead">
+            Considered wardrobe pieces, beautiful fabrics and honest prices.
+            Discover the new season edit, made for everyday confidence.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shop">Shop the collection</a>
+            <a class="button button-outline" href="#about">Our story</a>
+          </div>
+          <ul class="hero-points">
+            <li>Free delivery over $75</li>
+            <li>30-day returns</li>
+            <li>Secure checkout</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <img src="images/hero.jpg" alt="Model wearing a look from the new season collection"
+               width="1200" height="1800">
+          <p class="hero-tag">The Autumn Edit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CATEGORIES
+         ============================================================ -->
+    <section class="section categories" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Shop by category</p>
+          <h2 id="categories-title">Find your next favourite</h2>
+          <p class="section-text">From everyday essentials to statement pieces, explore the full collection.</p>
+        </div>
+
+        <!-- data-category is read by JavaScript to filter the shop below -->
+        <ul class="category-grid">
+          <li>
+            <a class="category-card" href="#shop" data-category="Women">
+              <img src="images/product-women-dress.jpg" alt="" width="800" height="961" loading="lazy">
+              <span class="category-name">Women</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="#shop" data-category="Men">
+              <img src="images/product-men-jacket.jpg" alt="" width="800" height="1067" loading="lazy">
+              <span class="category-name">Men</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="#shop" data-category="Shoes">
+              <img src="images/product-shoes-heel.jpg" alt="" width="800" height="1200" loading="lazy">
+              <span class="category-name">Shoes</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="#shop" data-category="Bags">
+              <img src="images/product-bag-tote.jpg" alt="" width="800" height="1067" loading="lazy">
+              <span class="category-name">Bags</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="#shop" data-category="Accessories">
+              <img src="images/product-accessory-sunglasses.jpg" alt="" width="800" height="800" loading="lazy">
+              <span class="category-name">Accessories</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SHOP: SEARCH, FILTERS AND PRODUCT CARDS
+         ============================================================ -->
+    <section class="section shop" id="shop" tabindex="-1" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">The collection</p>
+          <h2 id="shop-title">Shop our favourites</h2>
+          <p class="section-text">Twelve considered pieces, chosen to mix and match all season long.</p>
+        </div>
+
+        <!-- Toolbar: search box + category filter buttons -->
+        <div class="shop-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="6.5"/>
+              <path d="m16 16 4 4"/>
+            </svg>
+            <label class="visually-hidden" for="product-search">Search products</label>
+            <input type="search" id="product-search" name="search"
+                   placeholder="Search dresses, bags, sneakers..." autocomplete="off">
+          </div>
+
+          <div class="filter-buttons" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-filter="Women" aria-pressed="false">Women</button>
+            <button type="button" class="filter-button" data-filter="Men" aria-pressed="false">Men</button>
+            <button type="button" class="filter-button" data-filter="Shoes" aria-pressed="false">Shoes</button>
+            <button type="button" class="filter-button" data-filter="Bags" aria-pressed="false">Bags</button>
+            <button type="button" class="filter-button" data-filter="Accessories" aria-pressed="false">Accessories</button>
+          </div>
+        </div>
+
+        <!-- This line is filled by JavaScript, e.g. "Showing 4 of 12 pieces" -->
+        <p class="results-text" id="results-text" aria-live="polite"></p>
+
+        <noscript>
+          <p class="noscript-note">
+            JavaScript is disabled, so search, filters and the shopping bag will not work.
+            You can still browse the products below.
+          </p>
+        </noscript>
+
+        <!--
+          Each product card carries its data in data-* attributes.
+          JavaScript reads these attributes to filter cards and add items to the cart.
+          Prices are plain numbers (no $ sign) so they can be used in calculations.
+        -->
+        <div class="product-grid" id="product-grid">
+
+          <!-- Product 1 -->
+          <article class="product-card" data-id="women-01" data-name="Amara Floral Midi Dress"
+                   data-price="89" data-category="Women">
+            <div class="product-media">
+              <img src="images/product-women-dress.jpg" alt="Amara Floral Midi Dress"
+                   width="800" height="961" loading="lazy">
+              <span class="product-badge">New</span>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Women</p>
+              <h3 class="product-title">Amara Floral Midi Dress</h3>
+              <div class="product-bottom">
+                <p class="product-price">$89.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Amara Floral Midi Dress to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-id="women-02" data-name="Luna Silk-Blend Set"
+                   data-price="129" data-category="Women">
+            <div class="product-media">
+              <img src="images/product-women-set.jpg" alt="Luna Silk-Blend Set"
+                   width="800" height="532" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Women</p>
+              <h3 class="product-title">Luna Silk-Blend Set</h3>
+              <div class="product-bottom">
+                <p class="product-price">$129.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Luna Silk-Blend Set to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-id="women-03" data-name="Mila Tailored Coat"
+                   data-price="179" data-category="Women">
+            <div class="product-media">
+              <img src="images/product-women-coat.jpg" alt="Mila Tailored Coat"
+                   width="800" height="1107" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Women</p>
+              <h3 class="product-title">Mila Tailored Coat</h3>
+              <div class="product-bottom">
+                <p class="product-price">$179.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Mila Tailored Coat to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-id="men-01" data-name="Essential Organic Tee"
+                   data-price="35" data-category="Men">
+            <div class="product-media">
+              <img src="images/product-men-tee.jpg" alt="Essential Organic Tee"
+                   width="800" height="800" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Men</p>
+              <h3 class="product-title">Essential Organic Tee</h3>
+              <div class="product-bottom">
+                <p class="product-price">$35.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Essential Organic Tee to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product-card" data-id="men-02" data-name="Heritage Leather Jacket"
+                   data-price="249" data-category="Men">
+            <div class="product-media">
+              <img src="images/product-men-jacket.jpg" alt="Heritage Leather Jacket"
+                   width="800" height="1067" loading="lazy">
+              <span class="product-badge">Bestseller</span>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Men</p>
+              <h3 class="product-title">Heritage Leather Jacket</h3>
+              <div class="product-bottom">
+                <p class="product-price">$249.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Heritage Leather Jacket to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product-card" data-id="shoes-01" data-name="Scarlet Runner Sneakers"
+                   data-price="119" data-category="Shoes">
+            <div class="product-media">
+              <img src="images/product-shoes-runner.jpg" alt="Scarlet Runner Sneakers"
+                   width="800" height="572" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Shoes</p>
+              <h3 class="product-title">Scarlet Runner Sneakers</h3>
+              <div class="product-bottom">
+                <p class="product-price">$119.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Scarlet Runner Sneakers to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 7 -->
+          <article class="product-card" data-id="shoes-02" data-name="Cloud White Sneakers"
+                   data-price="99" data-category="Shoes">
+            <div class="product-media">
+              <img src="images/product-shoes-sneaker.jpg" alt="Cloud White Sneakers"
+                   width="800" height="1000" loading="lazy">
+              <span class="product-badge">Bestseller</span>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Shoes</p>
+              <h3 class="product-title">Cloud White Sneakers</h3>
+              <div class="product-bottom">
+                <p class="product-price">$99.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Cloud White Sneakers to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 8 -->
+          <article class="product-card" data-id="shoes-03" data-name="Nude Stiletto Heels"
+                   data-price="139" data-category="Shoes">
+            <div class="product-media">
+              <img src="images/product-shoes-heel.jpg" alt="Nude Stiletto Heels"
+                   width="800" height="1200" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Shoes</p>
+              <h3 class="product-title">Nude Stiletto Heels</h3>
+              <div class="product-bottom">
+                <p class="product-price">$139.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Nude Stiletto Heels to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 9 -->
+          <article class="product-card" data-id="bags-01" data-name="Camel Leather Tote"
+                   data-price="159" data-category="Bags">
+            <div class="product-media">
+              <img src="images/product-bag-tote.jpg" alt="Camel Leather Tote"
+                   width="800" height="1067" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Bags</p>
+              <h3 class="product-title">Camel Leather Tote</h3>
+              <div class="product-bottom">
+                <p class="product-price">$159.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Camel Leather Tote to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 10 -->
+          <article class="product-card" data-id="bags-02" data-name="Noir Evening Clutch"
+                   data-price="89" data-category="Bags">
+            <div class="product-media">
+              <img src="images/product-bag-clutch.jpg" alt="Noir Evening Clutch"
+                   width="800" height="534" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Bags</p>
+              <h3 class="product-title">Noir Evening Clutch</h3>
+              <div class="product-bottom">
+                <p class="product-price">$89.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Noir Evening Clutch to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 11 -->
+          <article class="product-card" data-id="accessories-01" data-name="Classic Aviator Sunglasses"
+                   data-price="75" data-category="Accessories">
+            <div class="product-media">
+              <img src="images/product-accessory-sunglasses.jpg" alt="Classic Aviator Sunglasses"
+                   width="800" height="800" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Accessories</p>
+              <h3 class="product-title">Classic Aviator Sunglasses</h3>
+              <div class="product-bottom">
+                <p class="product-price">$75.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Classic Aviator Sunglasses to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 12 -->
+          <article class="product-card" data-id="accessories-02" data-name="Silk Printed Scarf"
+                   data-price="45" data-category="Accessories">
+            <div class="product-media">
+              <img src="images/product-accessory-scarf.jpg" alt="Silk Printed Scarf"
+                   width="800" height="1200" loading="lazy">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Accessories</p>
+              <h3 class="product-title">Silk Printed Scarf</h3>
+              <div class="product-bottom">
+                <p class="product-price">$45.00</p>
+                <button type="button" class="add-to-cart"
+                        aria-label="Add Silk Printed Scarf to shopping bag">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Shown by JavaScript when no product matches the search/filter -->
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No pieces found</h3>
+          <p>Try a different search term or choose another category.</p>
+          <button type="button" class="button button-outline" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY SHOP WITH US
+         ============================================================ -->
+    <section class="values" aria-label="Why shop with us">
+      <div class="container values-grid">
+        <div class="value-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+            <path d="M3 7h11v9H3z"/>
+            <path d="M14 10h4l3 3v3h-7z"/>
+            <circle cx="7" cy="18" r="1.6"/>
+            <circle cx="17.5" cy="18" r="1.6"/>
+          </svg>
+          <h3>Free delivery</h3>
+          <p>On all orders over $75</p>
+        </div>
+        <div class="value-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+            <path d="M4 9a8 8 0 1 1 2 8"/>
+            <path d="M4 4v5h5"/>
+          </svg>
+          <h3>30-day returns</h3>
+          <p>Shop with confidence</p>
+        </div>
+        <div class="value-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+            <path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <h3>Secure checkout</h3>
+          <p>Your details stay private</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT US
+         ============================================================ -->
+    <section class="section about" id="about" tabindex="-1" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="images/about.jpg" alt="Inside the My Fashion Store boutique"
+               width="1000" height="667" loading="lazy">
+          <p class="about-caption">Our boutique &middot; Est. 2018</p>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">Our story</p>
+          <h2 id="about-title">Considered fashion, made to last</h2>
+          <p>
+            My Fashion Store began with a simple idea: fashion should feel personal,
+            never disposable. We bring together timeless silhouettes, beautiful fabrics
+            and details that make a piece worth keeping.
+          </p>
+          <p>
+            Every item in our collection is chosen by our small team, tested for comfort
+            and made to move through seasons with you.
+          </p>
+          <ul class="about-list">
+            <li>Carefully selected, timeless pieces</li>
+            <li>Quality fabrics and honest pricing</li>
+            <li>Friendly styling advice, always</li>
+          </ul>
+          <a class="button button-primary" href="#contact">Talk to a stylist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section class="section contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact us</p>
+          <h2 id="contact-title">We would love to hear from you</h2>
+          <p>
+            Questions about sizing, an order, or finding the right piece?
+            Send us a message and we will reply within one working day.
+          </p>
+
+          <ul class="contact-details">
+            <li>
+              <span class="contact-label">Visit</span>
+              <span>128 Atelier Lane, Suite 4<br>Open Mon&ndash;Sat, 9am&ndash;6pm</span>
+            </li>
+            <li>
+              <span class="contact-label">Call</span>
+              <a href="tel:+15550123456">+1 (555) 012-3456</a>
+            </li>
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:hello@myfashionstore.com">hello@myfashionstore.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- novalidate lets our JavaScript show the error messages instead of the browser pop-ups -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">Subject</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option>Order enquiry</option>
+              <option>Styling advice</option>
+              <option>Returns</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="button button-primary">Send message</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="My Fashion Store home">
+          My <span>Fashion</span> Store
+        </a>
+        <p>
+          Modern wardrobe pieces, thoughtfully chosen. Designed for real life,
+          made to be loved for years.
+        </p>
+        <!-- Replace the # links with your real social media profiles before launch -->
+        <ul class="social-list" aria-label="Social media">
+          <li><a href="#" aria-label="My Fashion Store on Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="My Fashion Store on Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="My Fashion Store on Pinterest">Pinterest</a></li>
+          <li><a href="#" aria-label="My Fashion Store on TikTok">TikTok</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <ul>
+          <!-- data-footer-filter lets JavaScript activate the matching shop filter -->
+          <li><a href="#shop" data-footer-filter="Women">Women</a></li>
+          <li><a href="#shop" data-footer-filter="Men">Men</a></li>
+          <li><a href="#shop" data-footer-filter="Shoes">Shoes</a></li>
+          <li><a href="#shop" data-footer-filter="Bags">Bags</a></li>
+          <li><a href="#shop" data-footer-filter="Accessories">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#contact">Contact us</a></li>
+          <li><a href="#">Delivery &amp; returns</a></li>
+          <li><a href="#">Size guide</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column footer-newsletter">
+        <h3>Join the list</h3>
+        <p>New arrivals and styling notes, once a week.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input type="email" id="newsletter-email" name="email"
+                 placeholder="Your email address" autocomplete="email" required>
+          <button type="submit" class="button button-primary">Subscribe</button>
+          <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 My Fashion Store. All rights reserved.</p>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SHOPPING CART DRAWER (hidden until JavaScript opens it)
+       ============================================================ -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true"
+         aria-labelledby="cart-title" aria-hidden="true" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Your bag <span id="cart-title-count">(0)</span></h2>
+      <button type="button" class="icon-button" id="cart-close" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="cart-body">
+      <p class="cart-empty" id="cart-empty">
+        Your bag is empty. <a href="#shop" data-close-cart>Start shopping</a>.
+      </p>
+      <!-- Cart items are created and inserted here by JavaScript -->
+      <ul class="cart-list" id="cart-list"></ul>
+    </div>
+
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p class="cart-note">Delivery is free on orders over $75. Taxes calculated at checkout.</p>
+      <div class="cart-row cart-total">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button type="button" class="button button-primary button-block" id="checkout-open">Checkout</button>
+      <button type="button" class="button button-outline button-block" id="cart-continue">Continue shopping</button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       CHECKOUT MODAL (hidden until JavaScript opens it)
+       ============================================================ -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true"
+       aria-labelledby="checkout-title" aria-hidden="true" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Secure checkout</p>
+          <h2 id="checkout-title">Checkout</h2>
+        </div>
+        <button type="button" class="icon-button" id="checkout-close" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <fieldset>
+            <legend>Contact details</legend>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="checkout-name">Full name</label>
+                <input type="text" id="checkout-name" name="name" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="checkout-email">Email</label>
+                <input type="email" id="checkout-email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Delivery address</legend>
+            <div class="form-field">
+              <label for="checkout-address">Street address</label>
+              <input type="text" id="checkout-address" name="address" autocomplete="street-address" required>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="checkout-city">City</label>
+                <input type="text" id="checkout-city" name="city" autocomplete="address-level2" required>
+              </div>
+              <div class="form-field">
+                <label for="checkout-postal">Postal code</label>
+                <input type="text" id="checkout-postal" name="postal" autocomplete="postal-code" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="checkout-country">Country</label>
+              <input type="text" id="checkout-country" name="country" autocomplete="country-name" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Payment</legend>
+            <label class="radio-field">
+              <input type="radio" name="payment" value="card" checked>
+              Card on delivery
+            </label>
+            <label class="radio-field">
+              <input type="radio" name="payment" value="bank">
+              Bank transfer
+            </label>
+          </fieldset>
+
+          <button type="submit" class="button button-primary button-block">Place order</button>
+          <p class="form-status" id="checkout-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="checkout-summary" aria-labelledby="summary-title">
+          <h3 id="summary-title">Order summary</h3>
+          <!-- Filled by JavaScript from the cart -->
+          <ul class="checkout-items" id="checkout-items"></ul>
+          <div class="cart-row">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">$0.00</span>
+          </div>
+          <div class="cart-row">
+            <span>Delivery</span>
+            <span id="checkout-shipping">Free</span>
+          </div>
+          <div class="cart-row cart-total">
+            <span>Total</span>
+            <span id="checkout-total">$0.00</span>
+          </div>
+          <p class="checkout-demo-note">
+            Demo checkout: no payment is taken and no order is sent.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Small pop-up message shown by JavaScript, e.g. "Added to bag" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
