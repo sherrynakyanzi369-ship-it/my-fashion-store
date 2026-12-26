@@ -93,3 +93,4 @@ generous whitespace, clean product cards, smooth hover effects and clear focus s
 ## Author
 
 Built by a beginner web development student, guided step by step.
+
