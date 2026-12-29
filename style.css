@@ -1753,3 +1753,21 @@ button:focus-visible {
 html {
   scroll-behavior: smooth;
 }
+/* Smooth interactive polish */
+button,
+.btn,
+.product-card,
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover,
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.98);
+}
