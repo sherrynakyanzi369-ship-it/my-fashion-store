@@ -1771,3 +1771,14 @@ button:active,
 .btn:active {
   transform: scale(0.98);
 }
+/* Smooth scrolling & accessible keyboard focus states */
+html {
+  scroll-behavior: smooth;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ff6b00;
+  outline-offset: 2px;
+}
