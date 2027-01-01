@@ -1,101 +1,45 @@
-# MY FASHION STORE
+# SHERIEZ FASHION
 
-An elegant, responsive fashion e-commerce website built with plain HTML5, CSS3 and JavaScript (no frameworks).
-This project is also a learning journey: every phase is documented so the code can be understood, explained and maintained.
+A premium, responsive fashion e-commerce website built with semantic HTML5, CSS3 and vanilla JavaScript. Prices are in UGX for shoppers in Uganda.
 
-## Live Project Goal
+## Files
 
-Customers can browse fashion products, search and filter them, view product details, add items to a cart,
-change quantities, remove items, and go through a simple checkout. The cart is saved in the browser with
-Local Storage, so it survives a page refresh.
+- `index.html` — Page structure, inline SVG icon sprite, accessible sections and dialogs
+- `style.css` — Brand design tokens, three-column editorial showcase, responsive layouts, light/dark themes
+- `script.js` — Product catalog, search/filtering, cart, wishlist, product detail, carousel, validation, theme
+- `config.js` — Configurable WhatsApp number, support email, address, delivery fee, payment and social links
+- `images/` — Local fashion photography and favicon (temporary `images/_candidates/` can be removed before deployment)
 
-## Technologies Used
+## Features Implemented
 
-- **HTML5** - page structure and content
-- **CSS3** - styling, layout, animations and responsiveness
-- **JavaScript** - interactivity, product rendering, cart logic
-- **Local Storage** - saving the cart in the browser
-- **Git & GitHub** - version control and backup (Phase 8)
-- **VS Code** - development environment
+- Full-width sticky navigation with search, category links, cart count, wishlist count, account panel, theme toggle and mobile menu
+- Edge-to-edge three-column showcase: deep-purple left promotion, central editorial hero with service benefits, pale-pink/lavender right promotion
+- Five category cards, six "THE SHERIEZ EDIT" collections, full-width orange/gold flash sale bar
+- Four featured product cards by default, expandable to a 12-piece catalog with category, collection and sale filters
+- Product detail modal with image gallery, size and colour selection, add-to-cart validation
+- Cart drawer (quantity adjust, remove, UGX subtotal) and wishlist drawer, both persisted in `localStorage`
+- Testimonial carousel (five clearly labelled demonstration reviews), newsletter and contact form validation
+- Uganda-ready pricing in UGX, configurable WhatsApp contact, checkout preview structured for Mobile Money integration
+- Keyboard accessibility: skip link, focus-trapped dialogs, Esc to close, arrow-key carousel, visible focus states
 
-No React, Angular, Vue, Bootstrap or Tailwind CSS. The goal is to learn the fundamentals first.
+## Requires Backend / Configuration
 
-## File Structure
+- `config.js`: WhatsApp number, support email, business address/hours, delivery fee, payment provider flags, social URLs, `ads` and `footerAd` promo banners (tag, headline, text, ctaLabel, ctaHref, optional image, accent)
+- Real newsletter subscription storage and email delivery
+- Contact form message delivery
+- Customer accounts and authentication
+- Mobile Money / legitimate payment provider integration and order fulfilment
+- Verified customer testimonials to replace the demonstration reviews
+- Delivery fee calculation and order tracking
 
+No real payment, delivery tracking, order submission or email subscription is performed by this front-end.
+
+## Running Locally
+
+Open `index.html` directly, or serve the folder:
+
+```powershell
+python -m http.server 8765
 ```
-MY_FASHION_STORE/
-├── index.html      # The structure of the website (one page, several sections)
-├── style.css       # All styling, layout and responsive rules
-├── script.js       # All interactivity: products, search, filter, cart, checkout
-├── images/         # Every image used by the website
-└── README.md       # This documentation file
-```
-
-## How To Open The Project
-
-1. Open VS Code.
-2. Choose **File > Open Folder** and select the `MY_FASHION_STORE` folder.
-3. Open `index.html` in a browser, or install the **Live Server** extension in VS Code,
-   right-click `index.html` and choose **Open with Live Server** (recommended - it auto-refreshes).
-
-## Build Phases
-
-- [x] Phase 1 - Project setup and folder organization
-- [x] Phase 2 - HTML structure
-- [x] Phase 3 - CSS styling and website design
-- [x] Phase 4 - JavaScript functionality
-- [x] Phase 5 - Shopping cart and Local Storage
-- [x] Phase 6 - Checkout and contact functionality
-- [x] Phase 7 - Testing and debugging
-- [ ] Phase 8 - Git and GitHub version control
-- [ ] Phase 9 - Final improvements and deployment preparation
-
-## Quality Checks Completed (Phase 7)
-
-- Responsive layout tested at 320, 375, 768, 1024 and 1440 px wide
-- No horizontal overflow, console errors or missing local files
-- Keyboard: skip link, mobile menu focus, focus trap in the cart and checkout, Esc to close, focus returns to the trigger
-- Screen-reader basics: landmarks, heading order, form labels, image alt text and ARIA references
-- Text colours meet WCAG AA contrast (including muted text)
-- Cart survives a page refresh; placing a demo order clears it
-- Checkout, contact and newsletter validation + success messages
-
-### Known placeholders (for Phase 9)
-
-- 9 footer/help/social links still use `href="#"` (no pages yet)
-- Checkout, contact and newsletter are demos (no server or payment)
-- `images/_candidates/` is temporary and should be deleted before deployment
-- Images can be compressed further for a faster first load
-
-## Planned Features
-
-1. Hero section with a strong fashion statement
-2. Navigation bar: Home, Shop, About Us, Contact
-3. Categories: Women, Men, Shoes, Bags, Accessories
-4. Product grid with image, name and price
-5. Live product search
-6. Category filtering
-7. Add to Cart
-8. Cart panel with quantities and totals
-9. Increase / decrease quantity
-10. Remove products from the cart
-11. Cart saved in Local Storage
-12. Checkout section
-13. Contact form
-14. Fully responsive design (mobile, tablet, desktop)
-15. Footer with links and social media information
-
-## Design Direction
-
-Modern fashion boutique: elegant typography, a consistent neutral and accent colour palette,
-generous whitespace, clean product cards, smooth hover effects and clear focus states.
-
-## Author
-
-Built by a beginner web development student, guided step by step.
-Add responsive mobile menu
-
-- **2026-12-28:** Daily progress check-in.
-- Added daily progress tracking on 2026-12-28.
-change Added daily progress tracking on 2026-12-28. to Updated README with daily progress tracking on 2026-12-28.
-Add-Content README.md "`n- 2026-12-29: Continued improving my-fashion-store and maintaining daily GitHub streak."
+Then visit `http://127.0.0.1:8765/`.
+Add-Content README.md "`n- 2027-01-01: Kicked off the new year with a daily commit."
